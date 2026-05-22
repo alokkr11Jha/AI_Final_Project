@@ -1,0 +1,96 @@
+ipykernel
+numpy
+pandas
+matplotlib
+seaborn
+flask
+scikit-learn
+xgboost
+ipykernel
+numpy
+pandas
+matplotlib
+seaborn
+flask
+scikit-learn
+statsmodels
+ # Core
+numpy
+pandas
+
+# Visualization
+matplotlib
+seaborn
+
+# Machine Learning
+scikit-learn
+
+# NLP Basics
+nltk
+spacy
+
+# Deep Learning (optional but useful)
+tensorflow
+tensorboard
+setuptools
+streamlit
+keras
+scikeras
+
+
+# Word Embeddings
+gensim
+
+# API / Deployment
+flask
+
+# Stats (for hypothesis testing)
+statsmodels
+
+# Jupyter
+ipykernel
+notebook
+
+langchain-community
+langchain
+python-dotenv
+pypdf
+bs4
+arxiv
+pymupdf
+langchain-text-splitters
+
+langchain-openai
+chromadb
+sentence-transformers
+faiss-cpu
+langchain
+langchain-huggingface
+langchain-ollama
+torch
+torchvision
+
+langchain-groq
+fastapi
+uvicorn
+langserve
+sse_starlette
+tavily-python
+arxiv
+wikipedia
+ddgs
+validators==0.28.1
+youtube_transcript_api
+unstructured
+
+openai
+langchain_nvidia_ai_endpoints
+pypdf
+neo4j
+transformers
+datasets
+peft
+accelerate
+
+langdetect
+ddgs
