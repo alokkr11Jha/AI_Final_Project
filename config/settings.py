@@ -28,3 +28,4 @@ class Settings:
     MAX_RETRIES=os.getenv("MAX_RETRIES","")
     MAX_FAILURE_COUNT=os.getenv("MAX_FAILURE_COUNT","")
     RECOVERY_TIMEOUT=os.getenv("RECOVERY_TIMEOUT","")
+    COMPLEXITY_THRESHOLD = os.getenv("COMPLEXITY_THRESHOLD","")

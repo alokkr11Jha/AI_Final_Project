@@ -94,3 +94,7 @@ accelerate
 
 langdetect
 ddgs
+
+faster-whisper
+python-multipart
+gtts

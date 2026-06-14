@@ -36,3 +36,75 @@ class Orchestrator(BaseModule):
         if memory_store_required:
             semantic_memory_response = self.container.memory_extractor.extract_memory(query=query,response=full_response)
             self.container.memory_store.store_memory(semantic_memory_response)
+
+
+    async def execute_voice(
+        self,
+        query: str,
+        session_id: str
+    ):
+
+        self.logger.info(
+            "Executing Voice Orchestrator"
+        )
+
+        short_term_memory_context = (
+            self.container
+            .short_term_conversation
+            .formatted_conversation(
+                session_id
+            )
+        )
+
+        self.container\
+            .short_term_conversation\
+            .add_conversation(
+                session_id=session_id,
+                role="user",
+                response=query
+            )
+
+        chunks = []
+
+        try:
+
+            response_stream = (
+                self.container
+                .graph_builder
+                .execute(
+                    query,
+                    "",
+                    short_term_memory_context
+                )
+            )
+
+            async for chunk in response_stream:
+
+                chunks.append(
+                    chunk
+                )
+
+                yield chunk
+
+        except Exception as ex:
+
+            self.logger.error(
+                f"Voice Exception: {ex}"
+            )
+
+            yield (
+                "Sorry, something "
+                "went wrong."
+            )
+
+        full_response = "".join(
+            chunks
+        )
+
+        self.container\
+            .short_term_conversation\
+            .add_conversation(
+                session_id=session_id,
+                role="assistant",
+                response=full_response
+            )

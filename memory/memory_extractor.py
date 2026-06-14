@@ -33,10 +33,18 @@ class MemoryExtractor(BaseModule):
         
         chain = final_prompts | llm_with_structured_output
         
-        result = cast(MemoryExtractedResponse,chain.invoke({
-            "query":query,
-            "response":response
-        }))
-        self.logger.info(f"Extracted Memory as {result.memory}")
+        try:
+            result = cast(MemoryExtractedResponse,chain.invoke({
+                "query":query,
+                "response":response
+            }))
+            self.logger.info(f"Extracted Memory as {result.memory}")
 
-        return result
+            return result
+    
+        except Exception as ex:
+            self.logger.error(f"Memory extraction failed: {str(ex)}",
+                              exc_info= True)
+            
+            return MemoryExtractedResponse(memory=None, category=None, importance=0)
+    

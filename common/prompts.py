@@ -175,3 +175,40 @@ Rules:
 - Preserve critical reasoning context
 - Do not hallucinate
 """
+
+
+QUERY_COMPLEXITY_CHECK_PROMPT="""You are a workflow complexity evaluator.
+
+Your responsibility is to determine whether a user query:
+1. requires simple reasoning
+2. requires retrieval
+3. requires complex workflow planning
+
+Action verbs indicating workflow execution:
+- analyze
+- compare
+- summarize
+- generate
+- retrieve
+- search
+- create
+- evaluate
+- monitor
+- publish
+- notify
+
+Dependency indicators:
+- then
+- after
+- before
+- based on
+- followed by
+- using the result
+
+Consider semantic synonyms and contextual meaning.
+
+Return:
+- complexity_score
+- workflow_type
+- detected_actions
+- detected_dependencies"""

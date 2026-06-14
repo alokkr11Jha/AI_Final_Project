@@ -4,3 +4,5 @@ __pycache__/
 .vscode/
 *.pyc
 config/.env
+response_*.mp3
+voice.webm
